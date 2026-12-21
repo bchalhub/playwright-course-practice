@@ -18,7 +18,7 @@ const config = ({
     browserName: 'chromium',
     //browserName: 'firefox',
     //browserName: 'webkit',
-    headless: false, // quando em false ele vai rodar como se usasse o comando com --headed
+    headless: true, // quando em false ele vai rodar como se usasse o comando com --headed
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
 

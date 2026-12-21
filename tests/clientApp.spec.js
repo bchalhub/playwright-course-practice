@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test.only('should verify the first product after successful login', async ({page}) => {
+test('should verify the first product after successful login', async ({page}) => {
     // entrando na página e confirmando o título:
     await page.goto('https://rahulshettyacademy.com/client/');
     console.log(await page.title());

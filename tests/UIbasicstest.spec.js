@@ -47,7 +47,7 @@ test('Page Playwright test', async ({ page })=>
 
 })
 
-test.only('UI Controls', async ({ page }) => {
+test('UI Controls', async ({ page }) => {
     await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
     
     // localizadores:
@@ -81,11 +81,4 @@ test.only('UI Controls', async ({ page }) => {
     await expect(documentLink).toHaveAttribute('class', 'blinkingText');
 
     //await page.pause(); // abre o playwright inspector
-
-
-    
-
-
-
-
 });

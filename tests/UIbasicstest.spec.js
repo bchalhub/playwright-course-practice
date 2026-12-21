@@ -46,3 +46,46 @@ test('Page Playwright test', async ({ page })=>
         await expect(page).toHaveTitle('Google'); // verifica se uma condição é verdadeira e faz o teste passar ou falhar
 
 })
+
+test.only('UI Controls', async ({ page }) => {
+    await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+    
+    // localizadores:
+    const userName = page.locator('#username'); 
+    const password = page.locator("[type='password']");
+    const signIn = page.locator('#signInBtn');
+    // preenche login e senha:
+    await userName.fill('rahulshettyacademy');
+    await password.fill('Learning@830$3mK2'); 
+    // localizador do botão suspenso, para selecionar a opção:
+    const dropdown = page.locator('select.form-control');
+    // para clicar na opção desejada:
+    await dropdown.selectOption('consult');
+    // localizador para selecionar entre O Admin e O User:
+    await page.locator('.radiotextsty').last().click();
+    // após clicar em user vai aparecer uma pergunta, localizador do ok:
+    await page.locator('#okayBtn').click();
+    // assertion, afirmações, conferência:
+    await expect(page.locator('.radiotextsty').last()).toBeChecked(); // confere se o botão foi clicado
+    console.log(await page.locator('.radiotextsty').last().isChecked()); // vai imprimir true ou false
+    // localizador do botão de aceitar os termos:
+    await page.locator('#terms').click();
+    await expect(page.locator('#terms')).toBeChecked(); // conferência se o botão foi selecionado
+    // desselecionar o botão de aceitar termo:
+    await page.locator('#terms').uncheck();
+    expect(await page.locator('#terms').isChecked()).toBeFalsy(); // confere se o botão não está clicado, espera resultado falso
+    console.log(await page.locator('#terms').isChecked()); // vai imprimir false no terminal
+
+    // verificar se a tag no canto direito está piscando:
+    const documentLink = page.locator("[href*='documents-request']");
+    await expect(documentLink).toHaveAttribute('class', 'blinkingText');
+
+    //await page.pause(); // abre o playwright inspector
+
+
+    
+
+
+
+
+});

@@ -82,3 +82,41 @@ test('UI Controls', async ({ page }) => {
 
     //await page.pause(); // abre o playwright inspector
 });
+
+test('Child Windows handling ', async ({ browser }) =>{
+// child windows é uma nova aba, neste caso quando clica no documentLink abre uma nova aba/página
+    // é criado novo contexto e nova página, acessa o site e clica no link piscando no canto, isso abre uma nova aba
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const userName = page.locator('#username'); 
+    await page.goto('https://rahulshettyacademy.com/loginpagePractise/');
+    const documentLink = page.locator("[href*='documents-request']");
+    
+    // para trabalhar na nova aba:
+    // é necessário que os dois códigos rodem juntos, em paralelo, para isso usamos o Promise.all():
+    const [newPage] = await Promise.all([   // newPage está entre [] pois é um array, pode abrir mais de uma aba/página
+        context.waitForEvent('page'), // fica atento a nova aba/página (estados: pendente, rejeitado, realizado)
+        await documentLink.click(), // abre a nova aba/página
+        ]);
+    // o teste só irá prosseguir quando as duas 'promessas' forem realizadas
+    // como a nova página está na const [newPage], para navegar pela nova página use newPage
+    // localizar texto em vermelho da aba/página nova:
+    const text = await newPage.locator('.red').textContent();
+    console.log(text);
+    // como dividir o texto:
+    const arrayText = text.split('@'); // vai dividir o texto a partir do @
+    // texto original: Please email us at mentor@rahulshettyacademy.com with your queries
+    // o texto é dividido em dois lados 0(Please email us at mentor) e 1(rahulshettyacademy.com with your queries) 
+    const domain = arrayText[1].split(' ')[0]; // primeiro seleciona o lado [1]
+    // depois separa com outro .split a partir dos espaços em branco ' '
+    // por fim, seleciona o texto [0] desse segundo split 
+    console.log(domain);
+
+    // agora a missão é voltar para a aba/página original e preencher o login com o domain:
+    await page.locator('#username').fill(domain); // use page para voltar para a aba/página original
+    console.log(await page.locator('#username').inputValue()); // .inputValue retorna o valor atualmente preenchido no campo
+    // diferença entre .textContent() e .inputValue(): 
+    // .textContent() retorna o conteúdo de texto de um elemento no DOM (inspecionar)
+    // .inputValue() retorna o valor atual de um campo de formulário (o que foi preenchido)
+});
+

@@ -90,7 +90,7 @@ test('should complete the end-to-end purchase flow successfully', async ({ page 
     const optionsCount = await dropdown.locator('button').count(); // vai guardar a quantidade de opções
     // percorrer as opções:
     for(let i = 0; i < optionsCount; ++i){
-        const text = await dropdown.locator('button').nth(i).textContent();
+        const text = await dropdown.locator('button').nth(i).textContent(); // guardando o nome para verificar
         if(text === ' India'){
             await dropdown.locator('button').nth(i).click();
             break;
@@ -118,6 +118,25 @@ test('should complete the end-to-end purchase flow successfully', async ({ page 
     // pega o código do pedido:
     const orderId = await page.locator('.em-spacer-1 .ng-star-inserted').textContent();
     console.log(orderId);
+
+    // verificação se o pedido está na aba orders:
+    const ordersMenu = page.locator("li [routerlink='/dashboard/myorders']");
+    await ordersMenu.click();
+    await page.locator(".ng-star-inserted tr.ng-star-inserted").first().waitFor();
+    // quantidade de pedidos:
+    const rows = await page.locator('tbody tr');
+    // percorrer todos os pedidos até encontrar o correto:
+    for(let i = 0; i < await rows.count(); ++i){
+        const rowOrderId = await rows.nth(i).locator("th").textContent(); // o segundo .locator esta buscando dentro do rows do loop
+        if(orderId.includes(rowOrderId)){
+            await rows.nth(i).locator('button').first().click(); // clicar no botão view do pedido
+            break;
+        }
+    }
+    // confirmar título na página final do pedido:
+    console.log(await page.locator('.tagline').textContent());
+    await expect(page.locator('.tagline')).toHaveText('Thank you for Shopping With Us');
+    // confirmando o código do pedido na página final:
+    const orderIdDetails = await page.locator('.col-text').textContent();
+    expect(orderId.includes(orderIdDetails)).toBeTruthy();
 });
-
-
